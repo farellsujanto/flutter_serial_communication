@@ -21,8 +21,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import android.app.Activity;
+
 import io.flutter.Log;
-import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.embedding.engine.plugins.activity.ActivityAware;
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding;
@@ -58,7 +59,7 @@ public class FlutterSerialCommunicationPlugin implements FlutterPlugin, MethodCa
   private boolean purgeWriteBuffers = false;
   private boolean purgeReadBuffers = false;
 
-  private FlutterActivity activity;
+  private Activity activity;
 
   @Override
   public void onAttachedToEngine(@NonNull FlutterPluginBinding flutterPluginBinding) {
@@ -189,7 +190,7 @@ public class FlutterSerialCommunicationPlugin implements FlutterPlugin, MethodCa
 
   @Override
   public void onAttachedToActivity(@NonNull ActivityPluginBinding binding) {
-    activity = (FlutterActivity) binding.getActivity();
+    activity = binding.getActivity();
     usbManager = (UsbManager) activity.getSystemService(Context.USB_SERVICE);
     // TODO: Application cold started by an ACTION_USB_DEVICE_ATTACHED intent - propagate to Flutter?
     // TODO: For example connect to the device:
